@@ -307,6 +307,12 @@
       .show-row:hover {
         background: rgba(255, 255, 255, 0.02);
       }
+      /* No .show-row in #shows = no upcoming shows: hide the section and
+         everything marked data-upcoming-only. Add a row and they reappear. */
+      body:not(:has(#shows .show-row)) #shows,
+      body:not(:has(#shows .show-row)) [data-upcoming-only] {
+        display: none;
+      }
       .show-date {
         font-family: var(--font-display);
         font-weight: 800;
@@ -1048,7 +1054,7 @@
         <a href="#merch">Merch</a>
         <a href="#booking">Boka</a>
       </div>
-      <a class="nav-cta" href="#shows">Biljetter</a>
+      <a class="nav-cta" href="#shows" data-upcoming-only>Biljetter</a>
     </nav>
 
     <section class="hero" id="home">
@@ -1083,7 +1089,9 @@
       <div class="hero-content">
         <h1 class="hero-title">Division 7</h1>
         <div class="hero-actions">
-          <a class="btn-primary" href="#shows">Kommande spelningar</a>
+          <a class="btn-primary" href="#shows" data-upcoming-only
+            >Kommande spelningar</a
+          >
           <a class="btn-outline" href="#music">Ny musik</a>
           <a
             class="btn-outline"
@@ -1102,32 +1110,6 @@
           <div>
             <div class="section-title-large">Kommande spelningar</div>
           </div>
-        </div>
-
-        <div class="show-row">
-          <div class="show-date"><span class="month">Nov</span>27</div>
-          <div class="show-city">Skellefteå</div>
-          <div class="show-venue">Sara Kulturhus</div>
-          <a
-            class="show-btn"
-            href="https://www.ticketmaster.se/event/1079779378?brand=se_sara&language=sv-se"
-            target="_blank"
-            rel="noopener"
-            >Köp biljetter</a
-          >
-        </div>
-
-        <div class="show-row">
-          <div class="show-date"><span class="month">Nov</span>28</div>
-          <div class="show-city">Sundsvall</div>
-          <div class="show-venue">Pipeline</div>
-          <a
-            class="show-btn"
-            href="https://billetto.se/e/division-7-ostkusten-biljetter-1881989"
-            target="_blank"
-            rel="noopener"
-            >Köp biljetter</a
-          >
         </div>
       </div>
     </section>
@@ -1481,6 +1463,16 @@
         </div>
         <div class="past-grid">
           <div class="past-row">
+            <span class="past-date">Nov 28, 2026</span>
+            <span class="past-venue">Pipeline</span>
+            <span class="past-city">Sundsvall</span>
+          </div>
+          <div class="past-row">
+            <span class="past-date">Nov 27, 2026</span>
+            <span class="past-venue">Sara Kulturhus</span>
+            <span class="past-city">Skellefteå</span>
+          </div>
+          <div class="past-row">
             <span class="past-date">Nov 20, 2026</span>
             <span class="past-venue">Kulturhuset A-salen</span>
             <span class="past-city">Örebro</span>
@@ -1494,16 +1486,6 @@
             <span class="past-date">Nov 06, 2026</span>
             <span class="past-venue">Bongo Bar</span>
             <span class="past-city">Jönköping</span>
-          </div>
-          <div class="past-row">
-            <span class="past-date">Okt 24, 2026</span>
-            <span class="past-venue">Pustervik</span>
-            <span class="past-city">Göteborg</span>
-          </div>
-          <div class="past-row">
-            <span class="past-date">Okt 23, 2026</span>
-            <span class="past-venue">Rio</span>
-            <span class="past-city">Eskilstuna</span>
           </div>
         </div>
         <a href="past-shows.html" class="past-all-link"
@@ -1594,7 +1576,7 @@
           <div>
             <div class="footer-col-title">Live</div>
             <div class="footer-links">
-              <a href="#shows">Kommande spelningar</a>
+              <a href="#shows" data-upcoming-only>Kommande spelningar</a>
               <a href="past-shows.html">Tidigare spelningar</a>
               <a
                 href="https://jubel.se/artists/division-7"
@@ -1693,6 +1675,13 @@
 
     <script>
       const nav = document.getElementById("main-nav");
+
+      // With no upcoming shows, #shows is hidden (see CSS), so point the
+      // "Spelningar" nav link at the past shows section instead.
+      if (!document.querySelector("#shows .show-row")) {
+        const showsLink = document.querySelector('.nav-links a[href="#shows"]');
+        if (showsLink) showsLink.setAttribute("href", "#past");
+      }
       window.addEventListener(
         "scroll",
         () => {
